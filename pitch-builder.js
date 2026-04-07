@@ -1,6 +1,7 @@
 const { roles, careersUrl } = window.M21;
 
 const appLinks = [
+  { id: "binder", label: "Mission Delivery Binder", url: "./mvp-mission-binder.html" },
   { id: "cockpit", label: "AI/ML Delivery Readiness Cockpit", url: "./mvp-aiml-cockpit.html" },
   { id: "ai", label: "AI Requirements Forge", url: "./mvp-ai-forge.html" },
   { id: "data", label: "Data Reliability Console", url: "./mvp-data-console.html" },
@@ -31,7 +32,7 @@ function renderAppCheckboxes() {
     .map(
       (app, index) => `
       <label class="chip" style="cursor:pointer;">
-        <input type="checkbox" data-app-id="${app.id}" ${index < 4 ? "checked" : ""} /> ${app.label}
+        <input type="checkbox" data-app-id="${app.id}" ${index < 5 ? "checked" : ""} /> ${app.label}
       </label>
     `
     )

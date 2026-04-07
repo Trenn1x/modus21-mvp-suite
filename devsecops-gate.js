@@ -13,6 +13,21 @@ const controls = [
 let latestDecisionSummary = "";
 let latestDecisionJson = null;
 
+function persistGateArtifact(summary, decisionJson) {
+  try {
+    localStorage.setItem(
+      "m21_devsecops_gate_latest",
+      JSON.stringify({
+        summary,
+        decisionJson,
+        savedAt: new Date().toISOString()
+      })
+    );
+  } catch {
+    // Ignore localStorage failures in restricted environments.
+  }
+}
+
 function renderControls() {
   const body = document.getElementById("controlsBody");
   body.innerHTML = controls
@@ -94,6 +109,8 @@ function scoreGate() {
     missingEvidence: missingEvidence.map((item) => item.label),
     controls: state
   };
+
+  persistGateArtifact(latestDecisionSummary, latestDecisionJson);
 
   document.getElementById("gateStatusOutput").innerHTML = `
     <p><span class="status-pill ${badgeClass}">${decision}</span></p>

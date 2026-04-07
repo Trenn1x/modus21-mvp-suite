@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mission Delivery Binder | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">Mission Delivery Binder</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 6</p>
+          <h1>Mission Delivery Binder</h1>
+          <p class="page-subtitle">
+            Consolidate outputs from AI Forge, AI/ML Cockpit, and DevSecOps Gate into one interview-ready
+            package with role mapping and a 30-60-90 execution brief.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Target Role</span>
+            <select id="binderRoleSelect"></select>
+          </label>
+          <label class="input-group">
+            <span>Candidate</span>
+            <input id="binderCandidateInput" type="text" value="Thomas Verdier" />
+          </label>
+          <label class="input-group">
+            <span>Focus Window</span>
+            <select id="binderWindowSelect">
+              <option value="30-60-90 Plan" selected>30-60-90 Plan</option>
+              <option value="First 8 Weeks">First 8 Weeks</option>
+              <option value="Quarter 1">Quarter 1</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="binderContextInput">Business Context / Mission Frame</label>
+        <textarea id="binderContextInput">Mission environment requires rapid software delivery with auditable AI workflows, strong data reliability, and release-gated operations. Candidate should demonstrate practical build velocity with production controls.</textarea>
+
+        <div class="btn-row">
+          <button id="pullArtifactsBtn" class="btn">Pull Saved Artifacts</button>
+          <button id="buildBinderBtn" class="btn">Build Binder Pack</button>
+          <button id="copyBinderBtn" class="btn btn-outline">Copy Binder Pack</button>
+          <button id="downloadBinderBtn" class="btn btn-outline">Download Binder Markdown</button>
+          <button id="downloadBinderJsonBtn" class="btn btn-outline">Download Binder JSON</button>
+        </div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Artifact Intake</h4>
+          <div id="artifactStatusOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>Role-to-Deliverable Map</h4>
+          <div id="roleMapOutput" class="output"></div>
+        </article>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Execution Brief</h3>
+        <div id="executionOutput" class="output"></div>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Binder Preview</h3>
+        <div id="binderPreviewOutput" class="output"></div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Use this binder as a single attachment or paste into ATS/notes fields for role-specific review.</p>
+    </footer>
+
+    <script src="./roles-data.js"></script>
+    <script src="./binder-core.js"></script>
+    <script src="./binder.js"></script>
+  </body>
+</html>

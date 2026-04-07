@@ -10,7 +10,7 @@ Hi Modus21 Hiring Team,
 
 I am a Charleston-based candidate applying for the AI/ML Full Stack Engineer role (5000128).
 
-I built and attached/shared a Modus21-aligned MVP suite with an AI/ML Delivery Readiness Cockpit and AI Requirements Forge. The cockpit scores release readiness, identifies blockers, and generates a two-sprint mitigation plan; the forge converts mission needs into structured user stories, acceptance criteria, and delivery risks. I designed both to mirror the practical, auditable problem-solving needed in complex government and enterprise environments.
+I built and attached/shared a Modus21-aligned MVP suite with an AI/ML Delivery Readiness Cockpit, AI Requirements Forge, and Mission Delivery Binder. The cockpit scores release readiness, identifies blockers, and generates a two-sprint mitigation plan; the forge converts mission needs into structured user stories, acceptance criteria, and delivery risks; the binder consolidates outputs into one review-ready package. I designed these to mirror the practical, auditable problem-solving needed in complex government and enterprise environments.
 
 I would welcome the opportunity to walk your team through the implementation and how I would extend it in production.
 

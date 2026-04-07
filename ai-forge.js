@@ -155,6 +155,21 @@ function downloadText(filename, content) {
 
 let currentMarkdown = "";
 
+function persistArtifact(markdown, meta) {
+  try {
+    localStorage.setItem(
+      "m21_ai_forge_latest",
+      JSON.stringify({
+        markdown,
+        meta,
+        savedAt: new Date().toISOString()
+      })
+    );
+  } catch {
+    // Ignore localStorage failures in restricted environments.
+  }
+}
+
 function generateAll() {
   const text = document.getElementById("requirementsInput").value.trim();
   const persona = document.getElementById("personaSelect").value;
@@ -173,6 +188,7 @@ function generateAll() {
   renderRiskMatrix(risks);
 
   currentMarkdown = buildMarkdown(sentences, persona, priority, horizon, risks);
+  persistArtifact(currentMarkdown, { persona, priority, horizon, sourceLength: text.length });
 }
 
 function init() {

@@ -41,6 +41,21 @@ const controlFields = [
 let latestPack = "";
 let latestJson = null;
 
+function persistCockpitArtifact(markdown, payload) {
+  try {
+    localStorage.setItem(
+      "m21_aiml_cockpit_latest",
+      JSON.stringify({
+        markdown,
+        payload,
+        savedAt: new Date().toISOString()
+      })
+    );
+  } catch {
+    // Ignore localStorage failures in restricted environments.
+  }
+}
+
 function renderInputs() {
   const scoreGrid = document.getElementById("scoreGrid");
   scoreGrid.innerHTML = scoreFields
@@ -213,6 +228,8 @@ function buildArtifacts(snapshot) {
     generatedAt: new Date().toISOString(),
     snapshot
   };
+
+  persistCockpitArtifact(latestPack, latestJson);
 }
 
 function syncScoreOutputs() {

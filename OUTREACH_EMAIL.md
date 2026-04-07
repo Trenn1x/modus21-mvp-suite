@@ -7,6 +7,7 @@ I am a Charleston-based candidate interested in your current openings, especiall
 To show how I would contribute, I built a Modus21-aligned MVP suite with:
 
 - An AI/ML delivery readiness cockpit that scores release risk, highlights blockers, and outputs a two-sprint execution plan.
+- A mission delivery binder that consolidates multiple technical artifacts into one role-specific review package.
 - An AI requirements forge that converts mission needs into structured stories, acceptance criteria, and risk controls.
 - A data reliability console for completeness, duplicate detection, and anomaly auditing.
 - A DevSecOps release gate with policy and readiness scoring.
