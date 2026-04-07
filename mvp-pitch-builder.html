@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Role Pitch Builder | Modus21 MVP Suite</title>
+    <title>Stakeholder Brief Builder | Modus21 Mission Delivery Toolkit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,15 +17,16 @@
       <div class="container topbar-inner">
         <a class="brand-link" href="./index.html">
           <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
-          <span class="brand-sub">Role Pitch Builder</span>
+          <span class="brand-sub">Stakeholder Brief Builder</span>
         </a>
         <nav class="mini-nav" aria-label="MVP links">
           <a href="./index.html">Hub</a>
-          <a href="./mvp-mission-binder.html">Mission Binder</a>
+          <a href="./mvp-intake-prioritizer.html">Intake Prioritizer</a>
           <a href="./mvp-ai-forge.html">AI Forge</a>
           <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-mission-binder.html">Delivery Dossier</a>
           <a href="./mvp-data-console.html">Data Console</a>
-          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+          <a href="./mvp-devsecops-gate.html">Release Gate</a>
         </nav>
       </div>
     </header>
@@ -34,9 +35,9 @@
       <section class="hero hero-compact reveal">
         <div>
           <p class="eyebrow">MVP 4</p>
-          <h1>Role Pitch Builder</h1>
+          <h1>Stakeholder Brief Builder</h1>
           <p class="page-subtitle">
-            Build role-aware outreach with copy buttons and a prefilled mailto link.
+            Build concise updates for engineering leadership, PMs, or security stakeholders with clear risks and asks.
           </p>
         </div>
       </section>
@@ -44,52 +45,70 @@
       <section class="workspace reveal">
         <div class="toolbar">
           <label class="input-group">
-            <span>Target Role</span>
+            <span>Delivery Lane</span>
             <select id="roleSelect"></select>
           </label>
           <label class="input-group">
-            <span>Primary Strength</span>
-            <input id="strengthInput" type="text" value="shipping practical systems with strong quality controls" />
+            <span>Audience</span>
+            <select id="audienceSelect">
+              <option value="Engineering Lead">Engineering Lead</option>
+              <option value="Program Manager">Program Manager</option>
+              <option value="Security Lead">Security Lead</option>
+              <option value="Executive Stakeholder">Executive Stakeholder</option>
+            </select>
           </label>
           <label class="input-group">
-            <span>Local Context</span>
-            <input id="locationInput" type="text" value="Charleston, SC" />
+            <span>Update Window</span>
+            <select id="windowSelect">
+              <option value="This Week">This Week</option>
+              <option value="Next Two Weeks" selected>Next Two Weeks</option>
+              <option value="Current Sprint">Current Sprint</option>
+            </select>
+          </label>
+          <label class="input-group">
+            <span>Progress (%)</span>
+            <input id="progressInput" type="number" min="0" max="100" value="62" />
           </label>
         </div>
 
-        <label>Include MVP links</label>
+        <label for="winsInput">Shipped / Completed</label>
+        <textarea id="winsInput">Implemented release gate scoring baseline, added blocker visibility for AI/ML delivery, and improved data anomaly triage instrumentation.</textarea>
+
+        <label for="risksInput">Current Risks</label>
+        <textarea id="risksInput">Rollback drill not fully validated in staging; model regression suite still lacks edge-case coverage for low-frequency workflows.</textarea>
+
+        <label for="asksInput">Decisions / Support Needed</label>
+        <textarea id="asksInput">Approve one sprint of focused hardening for rollback verification and additional evaluation dataset curation.</textarea>
+
+        <label>Reference Toolkit Apps</label>
         <div class="btn-row" id="appCheckboxes"></div>
 
-        <label for="portfolioInput">Portfolio or demo link (optional)</label>
-        <input id="portfolioInput" type="url" placeholder="https://example.com/portfolio" />
-
         <div class="btn-row">
-          <button id="generatePitchBtn" class="btn">Generate Outreach</button>
-          <button id="copySubjectBtn" class="btn btn-outline">Copy Subject</button>
-          <button id="copyBodyBtn" class="btn btn-outline">Copy Body</button>
-          <a id="mailtoBtn" class="btn btn-outline" href="#">Open Mailto</a>
+          <button id="generatePitchBtn" class="btn">Generate Brief</button>
+          <button id="copySubjectBtn" class="btn btn-outline">Copy Summary Line</button>
+          <button id="copyBodyBtn" class="btn btn-outline">Copy Full Brief</button>
         </div>
       </section>
 
       <section class="split reveal">
         <article class="panel">
-          <h4>Email Subject</h4>
+          <h4>Summary Line</h4>
           <div id="subjectOutput" class="output"></div>
         </article>
         <article class="panel">
-          <h4>ATS Note</h4>
+          <h4>Action Snapshot</h4>
           <div id="atsOutput" class="output"></div>
         </article>
       </section>
 
       <section class="workspace reveal">
-        <h3>Email Body</h3>
+        <h3>Full Brief</h3>
         <div id="bodyOutput" class="output"></div>
       </section>
     </main>
 
     <footer class="container footer">
-      <p>Use this builder to quickly tailor notes per role ID from the Modus21 careers listing.</p>
+      <p>Use this builder for recurring delivery updates and decision-ready stakeholder communication.</p>
     </footer>
 
     <script src="./roles-data.js"></script>

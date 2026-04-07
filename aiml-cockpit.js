@@ -1,8 +1,8 @@
 const roleTitles = {
-  "5000128": "AI/ML Full Stack Engineer",
-  "5000124": "Mid Level Software Systems Engineer",
-  "5000135": "CETM Data Engineer",
-  "5000148": "DevSecOps Engineer"
+  "lane-ai": "AI/ML Mission Automation",
+  "lane-systems": "Systems Modernization",
+  "lane-data": "Data Reliability Engineering",
+  "lane-devsecops": "Secure Delivery and Release Controls"
 };
 
 const scoreFields = [
@@ -186,7 +186,7 @@ function renderRisks(risks) {
 function buildArtifacts(snapshot) {
   const roleId = document.getElementById("roleSelect").value;
   const roleTitle = roleTitles[roleId] || "Target Role";
-  const candidateName = document.getElementById("candidateInput").value.trim() || "Candidate";
+  const programName = document.getElementById("programNameInput").value.trim() || "Program";
   const stage = document.getElementById("stageSelect").value;
   const missionObjective = document.getElementById("missionInput").value.trim();
 
@@ -206,7 +206,7 @@ function buildArtifacts(snapshot) {
     {
       roleId,
       roleTitle,
-      candidateName,
+      programName,
       generatedAt: new Date().toISOString(),
       missionObjective: `${missionObjective}\n\nDeployment Stage: ${stage}`
     },
@@ -217,7 +217,7 @@ function buildArtifacts(snapshot) {
     roleId,
     roleTitle,
     stage,
-    candidateName,
+    programName,
     missionObjective,
     score,
     gate: gate.decision,
@@ -298,6 +298,7 @@ function loadStrongSample() {
 
   document.getElementById("missionInput").value =
     "Deploy an AI-assisted operator console for request triage, decision recommendations, and case summarization with full audit logs, human override paths, and release-gated model quality checks.";
+  document.getElementById("programNameInput").value = "Operational AI Modernization";
 
   syncScoreOutputs();
   buildArtifacts(gatherSnapshot());
@@ -317,7 +318,7 @@ function init() {
     buildArtifacts(gatherSnapshot());
   });
 
-  ["roleSelect", "candidateInput", "stageSelect", "missionInput"].forEach((id) => {
+  ["roleSelect", "programNameInput", "stageSelect", "missionInput"].forEach((id) => {
     const eventName = id === "missionInput" ? "input" : "change";
     document.getElementById(id).addEventListener(eventName, () => buildArtifacts(gatherSnapshot()));
   });

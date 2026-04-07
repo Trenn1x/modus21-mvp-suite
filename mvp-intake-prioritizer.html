@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work Intake Prioritizer | Modus21 Mission Delivery Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">Work Intake Prioritizer</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-mission-binder.html">Delivery Dossier</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-devsecops-gate.html">Release Gate</a>
+          <a href="./mvp-pitch-builder.html">Brief Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 0</p>
+          <h1>Work Intake Prioritizer</h1>
+          <p class="page-subtitle">
+            Parse incoming work items, score by mission value and delivery cost, and generate sprint-ready ordering.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Default Impact</span>
+            <input id="defaultImpact" type="number" min="1" max="10" value="7" />
+          </label>
+          <label class="input-group">
+            <span>Default Urgency</span>
+            <input id="defaultUrgency" type="number" min="1" max="10" value="6" />
+          </label>
+          <label class="input-group">
+            <span>Default Effort</span>
+            <input id="defaultEffort" type="number" min="1" max="10" value="5" />
+          </label>
+          <label class="input-group">
+            <span>Default Risk Reduction</span>
+            <input id="defaultRisk" type="number" min="1" max="10" value="6" />
+          </label>
+          <label class="input-group">
+            <span>Default Confidence</span>
+            <input id="defaultConfidence" type="number" min="1" max="10" value="7" />
+          </label>
+        </div>
+
+        <label for="intakeInput">Backlog Items (format: name | impact=8 | urgency=7 | effort=5 | risk=6 | confidence=8)</label>
+        <textarea id="intakeInput">Harden API auth boundary | impact=9 | urgency=8 | effort=5 | risk=9 | confidence=8
+Automate model regression checks | impact=9 | urgency=7 | effort=6 | risk=8 | confidence=7
+Refactor incident timeline UI | impact=6 | urgency=5 | effort=4 | risk=4 | confidence=7
+Add drift monitoring for mission classifier | impact=8 | urgency=7 | effort=5 | risk=9 | confidence=6
+Implement rollback smoke suite | impact=8 | urgency=9 | effort=4 | risk=8 | confidence=8
+Patch stale data sync scheduler | impact=7 | urgency=8 | effort=3 | risk=7 | confidence=9</textarea>
+
+        <div class="btn-row">
+          <button id="analyzeIntakeBtn" class="btn">Analyze Backlog</button>
+          <button id="loadIntakeSampleBtn" class="btn btn-outline">Load Sample</button>
+          <button id="downloadIntakeCsvBtn" class="btn btn-outline">Download Ranked CSV</button>
+          <button id="downloadIntakeJsonBtn" class="btn btn-outline">Download Ranked JSON</button>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Prioritization Summary</h3>
+        <div id="intakeSummaryOutput" class="results-grid"></div>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Ranked Backlog</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Work Item</th>
+                <th>Impact</th>
+                <th>Urgency</th>
+                <th>Risk</th>
+                <th>Confidence</th>
+                <th>Effort</th>
+                <th>Score</th>
+                <th>Sprint</th>
+              </tr>
+            </thead>
+            <tbody id="intakeTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Use this output during intake triage and sprint planning sessions.</p>
+    </footer>
+
+    <script src="./intake-core.js"></script>
+    <script src="./intake-prioritizer.js"></script>
+  </body>
+</html>

@@ -36,7 +36,7 @@
     const cockpitSection = payload.artifacts?.cockpit?.markdown || "No AI/ML cockpit artifact saved yet.";
     const gateSection = payload.artifacts?.gate?.summary || "No DevSecOps gate artifact saved yet.";
 
-    return `# Modus21 Mission Delivery Binder\n\n## Candidate\n- Name: ${payload.candidate}\n- Target Role: ${payload.roleTitle} (${payload.roleId})\n- Generated: ${payload.generatedAt}\n\n## Business Context\n${payload.context}\n\n## Role Expectations\n${expectations.map((item) => `- ${item}`).join("\n")}\n\n## MVP-to-Role Mapping\n${mapping
+    return `# Modus21 Delivery Dossier\n\n## Team Context\n- Team/Program: ${payload.teamName}\n- Delivery Lane: ${payload.roleTitle} (${payload.roleId})\n- Generated: ${payload.generatedAt}\n\n## Business Context\n${payload.context}\n\n## Lane Expectations\n${expectations.map((item) => `- ${item}`).join("\n")}\n\n## Toolkit-to-Lane Mapping\n${mapping
       .map((item) => `- ${item.app}: ${item.value}`)
       .join("\n")}\n\n## ${payload.windowLabel}\n${brief.map((item) => `- ${item}`).join("\n")}\n\n## AI Forge Artifact\n${aiForgeSection}\n\n## AI/ML Cockpit Artifact\n${cockpitSection}\n\n## DevSecOps Gate Artifact\n${gateSection}\n`;
   }

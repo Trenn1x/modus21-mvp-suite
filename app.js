@@ -1,4 +1,4 @@
-const { roles, careersUrl, checkedDate } = window.M21;
+const { roles, updatedDate } = window.M21;
 
 function buildLaneOptions() {
   const laneFilter = document.getElementById("laneFilter");
@@ -35,11 +35,10 @@ function renderRoles() {
       (role) => `
       <article class="role-card">
         <h4>${role.title}</h4>
-        <p>Role ID: ${role.id} | Charleston, SC</p>
+        <p>Lane ID: ${role.id}</p>
         <span class="role-chip">${role.lane}</span>
-        ${role.status ? `<span class="role-chip ${role.status === "Current" ? "role-chip-current" : "role-chip-prior"}">${role.status}</span>` : ""}
-        <p class="role-meta">Career listing checked: ${checkedDate}</p>
-        <a class="inline-link" href="${careersUrl}" target="_blank" rel="noopener noreferrer">View on careers page</a>
+        ${role.status ? `<span class="role-chip role-chip-current">${role.status}</span>` : ""}
+        <p class="role-meta">Coverage updated: ${updatedDate}</p>
       </article>
     `
     )
@@ -53,9 +52,6 @@ function renderRoles() {
 function init() {
   buildLaneOptions();
   renderRoles();
-
-  const careersLink = document.getElementById("careersLink");
-  careersLink.href = careersUrl;
 
   document.getElementById("roleSearch").addEventListener("input", renderRoles);
   document.getElementById("laneFilter").addEventListener("change", renderRoles);

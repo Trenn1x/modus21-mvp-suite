@@ -229,7 +229,7 @@
       )
       .join("\n\n");
 
-    return `# Modus21 AI/ML Delivery Readiness Pack\n\n## Target Role\n- Role: ${meta.roleTitle} (${meta.roleId})\n- Candidate: ${meta.candidateName}\n- Generated: ${meta.generatedAt}\n\n## Mission Objective\n${meta.missionObjective}\n\n## Readiness Summary\n- Score: ${score}\n- Gate: ${gate.decision}\n\n${summary}\n\n## Blockers\n${blockerLines}\n\n## Risk Register\n${riskLines}\n\n## Two-Sprint Plan\n${sprintLines}\n`;
+    return `# Modus21 AI/ML Delivery Readiness Pack\n\n## Delivery Scope\n- Lane: ${meta.roleTitle} (${meta.roleId})\n- Program: ${meta.programName}\n- Generated: ${meta.generatedAt}\n\n## Mission Objective\n${meta.missionObjective}\n\n## Readiness Summary\n- Score: ${score}\n- Gate: ${gate.decision}\n\n${summary}\n\n## Blockers\n${blockerLines}\n\n## Risk Register\n${riskLines}\n\n## Two-Sprint Plan\n${sprintLines}\n`;
   }
 
   return {

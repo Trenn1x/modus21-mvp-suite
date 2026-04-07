@@ -1,22 +1,22 @@
 const { roles } = window.M21;
 
-const roleExpectations = {
-  "5000128": [
-    "Translate mission goals into implementable AI-enabled workflows.",
-    "Establish model evaluation and regression gate discipline.",
-    "Ship full-stack features with measurable operations outcomes."
+const laneExpectations = {
+  "lane-ai": [
+    "Translate mission goals into implementable AI-assisted workflows.",
+    "Enforce evaluation and regression-gate discipline.",
+    "Ship full-stack capabilities with observable production outcomes."
   ],
-  "5000124": [
+  "lane-systems": [
     "Deliver systems features with strong requirement traceability.",
     "Maintain integration reliability and production triage readiness.",
     "Support release hygiene and risk-managed deployments."
   ],
-  "5000135": [
+  "lane-data": [
     "Improve data quality, integrity checks, and pipeline visibility.",
     "Build practical profiling/audit workflows for fast issue isolation.",
     "Enable clean data exports for downstream consumers."
   ],
-  "5000148": [
+  "lane-devsecops": [
     "Enforce security controls in release workflows.",
     "Maintain deployment readiness scoring and evidence trails.",
     "Drive rollback and incident response preparedness."
@@ -26,26 +26,17 @@ const roleExpectations = {
 let latestBinderMarkdown = "";
 let latestBinderJson = null;
 
-function roleTitleById(roleId) {
-  const role = roles.find((item) => item.id === roleId);
-  return role ? role.title : `Role ${roleId}`;
+function laneTitleById(laneId) {
+  const role = roles.find((item) => item.id === laneId);
+  return role ? role.title : `Lane ${laneId}`;
 }
 
 function renderRoleOptions() {
   const select = document.getElementById("binderRoleSelect");
-  const prioritized = [...roles].sort((a, b) => {
-    const score = (role) => (role.id === "5000128" ? 0 : role.status === "Current" ? 1 : 2);
-    const sA = score(a);
-    const sB = score(b);
-    if (sA !== sB) return sA - sB;
-    return a.title.localeCompare(b.title);
-  });
-
-  select.innerHTML = prioritized
-    .map((role) => `<option value="${role.id}">${role.title} (${role.id})</option>`)
+  select.innerHTML = roles
+    .map((role) => `<option value="${role.id}">${role.title} (${role.lane})</option>`)
     .join("");
-
-  select.value = "5000128";
+  select.value = "lane-ai";
 }
 
 function readStorage(key) {
@@ -71,8 +62,8 @@ function pullArtifacts() {
       ? `AI/ML Cockpit: loaded (${new Date(cockpit.savedAt).toLocaleString()})`
       : "AI/ML Cockpit: no saved artifact yet",
     gate
-      ? `DevSecOps Gate: loaded (${new Date(gate.savedAt).toLocaleString()})`
-      : "DevSecOps Gate: no saved artifact yet"
+      ? `Release Gate: loaded (${new Date(gate.savedAt).toLocaleString()})`
+      : "Release Gate: no saved artifact yet"
   ];
 
   document.getElementById("artifactStatusOutput").innerHTML = `<ul>${statusLines
@@ -82,9 +73,9 @@ function pullArtifacts() {
   return { aiForge, cockpit, gate };
 }
 
-function renderRoleMap(roleId) {
-  const title = roleTitleById(roleId);
-  const expectations = roleExpectations[roleId] || [
+function renderRoleMap(laneId) {
+  const title = laneTitleById(laneId);
+  const expectations = laneExpectations[laneId] || [
     "Clarify requirements and constraints.",
     "Translate risk into concrete delivery controls.",
     "Ship measurable improvements within iterative releases."
@@ -94,14 +85,15 @@ function renderRoleMap(roleId) {
     { app: "AI Requirements Forge", value: "Requirements + stories + acceptance criteria" },
     { app: "AI/ML Delivery Readiness Cockpit", value: "Readiness score + blockers + sprint plan" },
     { app: "DevSecOps Release Gate", value: "Go/no-go decision + evidence trail" },
-    { app: "Data Reliability Console", value: "Data quality profiling + anomaly detection" }
+    { app: "Data Reliability Console", value: "Data quality profiling + anomaly detection" },
+    { app: "Work Intake Prioritizer", value: "Ordered backlog and sprint recommendations" }
   ];
 
   document.getElementById("roleMapOutput").innerHTML = `
-    <p><strong>${title} (${roleId})</strong></p>
+    <p><strong>${title} (${laneId})</strong></p>
     <p><strong>Execution Expectations:</strong></p>
     <ul>${expectations.map((item) => `<li>${item}</li>`).join("")}</ul>
-    <p><strong>Mapped MVP Deliverables:</strong></p>
+    <p><strong>Mapped Toolkit Deliverables:</strong></p>
     <ul>${mapping.map((item) => `<li>${item.app}: ${item.value}</li>`).join("")}</ul>
   `;
 
@@ -121,19 +113,19 @@ function buildExecutionBrief(windowLabel, context) {
 }
 
 function buildBinderPack() {
-  const roleId = document.getElementById("binderRoleSelect").value;
-  const candidate = document.getElementById("binderCandidateInput").value.trim() || "Candidate";
+  const laneId = document.getElementById("binderRoleSelect").value;
+  const teamName = document.getElementById("binderTeamInput").value.trim() || "Delivery Team";
   const windowLabel = document.getElementById("binderWindowSelect").value;
   const context = document.getElementById("binderContextInput").value.trim();
 
   const { aiForge, cockpit, gate } = pullArtifacts();
-  const map = renderRoleMap(roleId);
+  const map = renderRoleMap(laneId);
   const brief = buildExecutionBrief(windowLabel, context);
 
   latestBinderJson = {
-    candidate,
-    roleId,
-    roleTitle: map.title,
+    teamName,
+    laneId,
+    laneTitle: map.title,
     generatedAt: new Date().toISOString(),
     context,
     window: windowLabel,
@@ -148,8 +140,8 @@ function buildBinderPack() {
   };
 
   latestBinderMarkdown = BinderCore.buildBinderMarkdown({
-    candidate,
-    roleId,
+    teamName,
+    roleId: laneId,
     roleTitle: map.title,
     generatedAt: latestBinderJson.generatedAt,
     context,
@@ -170,7 +162,7 @@ function buildBinderPack() {
 function copyBinder() {
   if (!latestBinderMarkdown) return;
   navigator.clipboard.writeText(latestBinderMarkdown).catch(() => {
-    window.prompt("Copy binder pack manually:", latestBinderMarkdown);
+    window.prompt("Copy dossier manually:", latestBinderMarkdown);
   });
 }
 
@@ -210,10 +202,10 @@ function init() {
   document.getElementById("copyBinderBtn").addEventListener("click", copyBinder);
   document
     .getElementById("downloadBinderBtn")
-    .addEventListener("click", () => downloadText("mission-delivery-binder.md", latestBinderMarkdown));
+    .addEventListener("click", () => downloadText("delivery-dossier.md", latestBinderMarkdown));
   document
     .getElementById("downloadBinderJsonBtn")
-    .addEventListener("click", () => downloadJson("mission-delivery-binder.json", latestBinderJson));
+    .addEventListener("click", () => downloadJson("delivery-dossier.json", latestBinderJson));
 
   document.getElementById("binderRoleSelect").addEventListener("change", () => {
     renderRoleMap(document.getElementById("binderRoleSelect").value);

@@ -1,12 +1,12 @@
-const { roles, careersUrl } = window.M21;
+const { roles } = window.M21;
 
 const appLinks = [
-  { id: "binder", label: "Mission Delivery Binder", url: "./mvp-mission-binder.html" },
+  { id: "intake", label: "Work Intake Prioritizer", url: "./mvp-intake-prioritizer.html" },
+  { id: "binder", label: "Delivery Dossier Builder", url: "./mvp-mission-binder.html" },
   { id: "cockpit", label: "AI/ML Delivery Readiness Cockpit", url: "./mvp-aiml-cockpit.html" },
   { id: "ai", label: "AI Requirements Forge", url: "./mvp-ai-forge.html" },
   { id: "data", label: "Data Reliability Console", url: "./mvp-data-console.html" },
-  { id: "gate", label: "DevSecOps Release Gate", url: "./mvp-devsecops-gate.html" },
-  { id: "pitch", label: "Role Pitch Builder", url: "./mvp-pitch-builder.html" }
+  { id: "gate", label: "DevSecOps Release Gate", url: "./mvp-devsecops-gate.html" }
 ];
 
 let currentSubject = "";
@@ -22,7 +22,7 @@ function copyText(text) {
 function renderRoleOptions() {
   const roleSelect = document.getElementById("roleSelect");
   roleSelect.innerHTML = roles
-    .map((role) => `<option value="${role.id}">${role.title} (${role.id})</option>`)
+    .map((role) => `<option value="${role.id}">${role.title} (${role.lane})</option>`)
     .join("");
 }
 
@@ -32,7 +32,7 @@ function renderAppCheckboxes() {
     .map(
       (app, index) => `
       <label class="chip" style="cursor:pointer;">
-        <input type="checkbox" data-app-id="${app.id}" ${index < 5 ? "checked" : ""} /> ${app.label}
+        <input type="checkbox" data-app-id="${app.id}" ${index < 4 ? "checked" : ""} /> ${app.label}
       </label>
     `
     )
@@ -47,53 +47,53 @@ function selectedAppLinks() {
   return appLinks.filter((app) => checkedIds.includes(app.id));
 }
 
-function buildBody(role, strength, location, portfolio, apps) {
+function buildBrief(role, audience, windowLabel, progress, wins, risks, asks, apps) {
   const appSection = apps.length
     ? apps.map((app) => `- ${app.label}: ${app.url}`).join("\n")
-    : "- (No app links selected)";
+    : "- (No toolkit references selected)";
 
-  const portfolioLine = portfolio ? `Portfolio: ${portfolio}\n` : "";
+  return `Audience: ${audience}
+Delivery lane: ${role.title} (${role.lane})
+Update window: ${windowLabel}
+Progress: ${progress}%
 
-  return `Hi Modus21 Hiring Team,
+What shipped:
+${wins}
 
-I am a ${location}-based candidate applying for ${role.title} (Role ID ${role.id}).
+Current risks:
+${risks}
 
-My strongest contribution for this role is ${strength}. To make this concrete, I built a Modus21-aligned MVP suite and included direct links to the most relevant apps:
-${appSection}
+Decisions / support needed:
+${asks}
 
-${portfolioLine}Careers listing referenced: ${careersUrl}
-
-Thank you for your consideration,
-Thomas Verdier
-401-275-3784
-tverdier88@gmail.com`;
+Reference artifacts:
+${appSection}`;
 }
 
-function buildAtsNote(role, strength, apps) {
-  const appText = apps.map((app) => app.label).join(", ");
-  return `Charleston candidate applying for ${role.title} (${role.id}). Built working MVPs (${appText}) to demonstrate ${strength} and production-minded delivery.`;
+function buildSnapshot(progress, risks, asks) {
+  const riskLine = risks.split(/\n|\./).find((line) => line.trim()) || "No current risks listed.";
+  const askLine = asks.split(/\n|\./).find((line) => line.trim()) || "No explicit asks listed.";
+  return `Progress ${progress}% | Risk: ${riskLine.trim()} | Ask: ${askLine.trim()}`;
 }
 
 function updateOutputs() {
   const roleId = document.getElementById("roleSelect").value;
   const role = roles.find((item) => item.id === roleId) ?? roles[0];
-  const strength = document.getElementById("strengthInput").value.trim();
-  const location = document.getElementById("locationInput").value.trim();
-  const portfolio = document.getElementById("portfolioInput").value.trim();
+  const audience = document.getElementById("audienceSelect").value;
+  const windowLabel = document.getElementById("windowSelect").value;
+  const progress = Math.max(0, Math.min(100, Number(document.getElementById("progressInput").value || 0)));
+  const wins = document.getElementById("winsInput").value.trim();
+  const risks = document.getElementById("risksInput").value.trim();
+  const asks = document.getElementById("asksInput").value.trim();
   const apps = selectedAppLinks();
 
-  currentSubject = `Charleston Candidate | ${role.title} (${role.id}) + Working MVP Suite`;
-  currentBody = buildBody(role, strength, location, portfolio, apps);
-  const atsNote = buildAtsNote(role, strength, apps);
+  currentSubject = `${windowLabel} Delivery Update | ${role.title} | ${progress}% complete`;
+  currentBody = buildBrief(role, audience, windowLabel, progress, wins, risks, asks, apps);
+  const actionNote = buildSnapshot(progress, risks, asks);
 
   document.getElementById("subjectOutput").textContent = currentSubject;
   document.getElementById("bodyOutput").textContent = currentBody;
-  document.getElementById("atsOutput").textContent = atsNote;
-
-  const mailto = `mailto:careers@modus21.com?subject=${encodeURIComponent(
-    currentSubject
-  )}&body=${encodeURIComponent(currentBody)}`;
-  document.getElementById("mailtoBtn").href = mailto;
+  document.getElementById("atsOutput").textContent = actionNote;
 }
 
 function init() {
@@ -105,7 +105,15 @@ function init() {
   document.getElementById("copySubjectBtn").addEventListener("click", () => copyText(currentSubject));
   document.getElementById("copyBodyBtn").addEventListener("click", () => copyText(currentBody));
 
-  ["roleSelect", "strengthInput", "locationInput", "portfolioInput"].forEach((id) => {
+  [
+    "roleSelect",
+    "audienceSelect",
+    "windowSelect",
+    "progressInput",
+    "winsInput",
+    "risksInput",
+    "asksInput"
+  ].forEach((id) => {
     document.getElementById(id).addEventListener("input", updateOutputs);
   });
 

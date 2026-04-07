@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI/ML Delivery Readiness Cockpit | Modus21 MVP Suite</title>
+    <title>AI/ML Delivery Readiness Cockpit | Modus21 Mission Delivery Toolkit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,11 +21,12 @@
         </a>
         <nav class="mini-nav" aria-label="MVP links">
           <a href="./index.html">Hub</a>
-          <a href="./mvp-mission-binder.html">Mission Binder</a>
+          <a href="./mvp-intake-prioritizer.html">Intake Prioritizer</a>
+          <a href="./mvp-mission-binder.html">Delivery Dossier</a>
           <a href="./mvp-ai-forge.html">AI Forge</a>
           <a href="./mvp-data-console.html">Data Console</a>
-          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
-          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+          <a href="./mvp-devsecops-gate.html">Release Gate</a>
+          <a href="./mvp-pitch-builder.html">Brief Builder</a>
         </nav>
       </div>
     </header>
@@ -36,8 +37,8 @@
           <p class="eyebrow">MVP 5</p>
           <h1>AI/ML Delivery Readiness Cockpit</h1>
           <p class="page-subtitle">
-            Targeted artifact for the AI/ML Full Stack Engineer lane (Role 5000128): quantify readiness,
-            identify blockers, generate a two-sprint execution plan, and export an evidence pack.
+            Quantify AI/ML delivery readiness, identify blockers, generate a two-sprint execution plan,
+            and export an evidence pack for technical review.
           </p>
         </div>
       </section>
@@ -45,17 +46,17 @@
       <section class="workspace reveal">
         <div class="toolbar">
           <label class="input-group">
-            <span>Target Role</span>
+            <span>Delivery Lane</span>
             <select id="roleSelect">
-              <option value="5000128">AI/ML Full Stack Engineer (5000128)</option>
-              <option value="5000124">Mid Level Software Systems Engineer (5000124)</option>
-              <option value="5000135">CETM Data Engineer (5000135)</option>
-              <option value="5000148">DevSecOps Engineer (5000148)</option>
+              <option value="lane-ai">AI/ML Mission Automation</option>
+              <option value="lane-systems">Systems Modernization</option>
+              <option value="lane-data">Data Reliability Engineering</option>
+              <option value="lane-devsecops">Secure Delivery and Release Controls</option>
             </select>
           </label>
           <label class="input-group">
-            <span>Candidate</span>
-            <input id="candidateInput" type="text" value="Thomas Verdier" />
+            <span>Program Name</span>
+            <input id="programNameInput" type="text" value="Mission Automation Initiative" />
           </label>
           <label class="input-group">
             <span>System Stage</span>
@@ -114,7 +115,7 @@
 
     <footer class="container footer">
       <p>
-        Practical interview artifact: readiness score, risk map, and sprint plan that can be reviewed in 5 minutes.
+        Readiness score, risk map, and sprint plan that can be reviewed quickly in delivery planning sessions.
       </p>
     </footer>
 

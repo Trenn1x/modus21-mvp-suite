@@ -18,9 +18,9 @@ test("getExecutionPlan falls back to 30-60-90 plan", () => {
 
 test("buildBinderMarkdown includes key sections", () => {
   const markdown = BinderCore.buildBinderMarkdown({
-    candidate: "Thomas Verdier",
-    roleId: "5000128",
-    roleTitle: "AI/ML Full Stack Engineer",
+    teamName: "Mission Delivery Team",
+    roleId: "lane-ai",
+    roleTitle: "AI/ML Mission Automation",
     generatedAt: "2026-04-07T18:00:00.000Z",
     context: "Mission context",
     windowLabel: "30-60-90 Plan",
@@ -34,7 +34,7 @@ test("buildBinderMarkdown includes key sections", () => {
     }
   });
 
-  assert.match(markdown, /Modus21 Mission Delivery Binder/);
+  assert.match(markdown, /Modus21 Delivery Dossier/);
   assert.match(markdown, /AI FORGE ARTIFACT/);
   assert.match(markdown, /COCKPIT ARTIFACT/);
   assert.match(markdown, /GATE ARTIFACT/);

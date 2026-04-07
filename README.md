@@ -1,26 +1,25 @@
-# Modus21 Job MVP Suite
+# Modus21 Mission Delivery Toolkit
 
-This package now contains **six standalone MVP web apps** with dedicated UIs and direct links.
-
-Primary focus: a practical, interview-ready artifact for the **AI/ML Full Stack Engineer (5000128)** lane while staying useful for currently listed Modus21 systems/data/cloud roles.
+This package contains **seven standalone web utilities** designed for practical delivery work: intake triage, requirements shaping, readiness scoring, release control, and stakeholder communication.
 
 ## App Links
 
-- `index.html` (hub): links to all MVPs + role filter matrix.
-- `mvp-aiml-cockpit.html`: AI/ML Delivery Readiness Cockpit (weighted readiness, blockers, sprint plan, evidence pack export).
-- `mvp-mission-binder.html`: Mission Delivery Binder (cross-app artifact intake, role mapping, 30-60-90 execution brief, bundled export).
-- `mvp-ai-forge.html`: AI Requirements Forge (analysis + markdown export).
+- `index.html` (hub): links to all utilities + delivery lane coverage matrix.
+- `mvp-intake-prioritizer.html`: Work Intake Prioritizer (mission-value scoring, ranking, sprint recommendation, export).
+- `mvp-ai-forge.html`: AI Requirements Forge (requirement decomposition, stories, risk matrix, markdown export).
+- `mvp-aiml-cockpit.html`: AI/ML Delivery Readiness Cockpit (weighted readiness, blockers, two-sprint plan, evidence pack export).
+- `mvp-mission-binder.html`: Delivery Dossier Builder (cross-app artifact intake, lane mapping, execution brief, bundled export).
 - `mvp-data-console.html`: Data Reliability Console (CSV profile/audit + cleaned export).
-- `mvp-devsecops-gate.html`: DevSecOps Release Gate (weighted controls + JSON decision export).
-- `mvp-pitch-builder.html`: Role Pitch Builder (subject/body/ATS + mailto link).
+- `mvp-devsecops-gate.html`: DevSecOps Release Gate (weighted controls + decision JSON export).
+- `mvp-pitch-builder.html`: Stakeholder Brief Builder (audience-aware status summaries and decision-ready updates).
 
-## Value to Modus21
+## Practical Use Cases
 
-- Demonstrates fast execution with production-minded quality controls.
-- Converts ambiguous mission requirements into measurable release decisions.
-- Produces exportable artifacts that can feed sprint planning and stakeholder review.
-- Combines multiple app outputs into a single recruiter/interviewer-ready binder.
-- Includes test-backed scoring logic, not just a visual mockup.
+- Prioritize incoming work with a repeatable scoring model.
+- Turn ambiguous mission intent into implementation-ready stories and acceptance criteria.
+- Gate deployments with explicit controls and documented evidence.
+- Consolidate technical outputs into a single review-ready dossier.
+- Generate concise stakeholder communication without context loss.
 
 ## Run Locally
 
@@ -32,9 +31,10 @@ python3 -m http.server 8788
 Open:
 
 - http://127.0.0.1:8788/
-- http://127.0.0.1:8788/mvp-mission-binder.html
-- http://127.0.0.1:8788/mvp-aiml-cockpit.html
+- http://127.0.0.1:8788/mvp-intake-prioritizer.html
 - http://127.0.0.1:8788/mvp-ai-forge.html
+- http://127.0.0.1:8788/mvp-aiml-cockpit.html
+- http://127.0.0.1:8788/mvp-mission-binder.html
 - http://127.0.0.1:8788/mvp-data-console.html
 - http://127.0.0.1:8788/mvp-devsecops-gate.html
 - http://127.0.0.1:8788/mvp-pitch-builder.html
@@ -46,15 +46,6 @@ cd /Users/thomasverdier/modus21-mvp-suite
 npm test
 ```
 
-CI runs automatically on push and pull requests via `.github/workflows/test.yml`.
+## Notes
 
-## Outreach Files
-
-- `OUTREACH_EMAIL.md`
-- `ROLE_OUTREACH_EMAILS.md`
-
-## Sources Used for Alignment
-
-- https://www.modus21.com/
-- https://modus21.com/about-modus21/careers/open-positions/index.html
-- https://obi1.humanic.com/apex/12c_prd/f?p=MOD_APSS:CAREERS
+- `OUTREACH_EMAIL.md` and `ROLE_OUTREACH_EMAILS.md` are retained as historical project artifacts.
