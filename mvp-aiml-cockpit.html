@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI/ML Delivery Readiness Cockpit | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">AI/ML Delivery Readiness Cockpit</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 5</p>
+          <h1>AI/ML Delivery Readiness Cockpit</h1>
+          <p class="page-subtitle">
+            Targeted artifact for the AI/ML Full Stack Engineer lane (Role 5000128): quantify readiness,
+            identify blockers, generate a two-sprint execution plan, and export an evidence pack.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Target Role</span>
+            <select id="roleSelect">
+              <option value="5000128">AI/ML Full Stack Engineer (5000128)</option>
+              <option value="5000124">Mid Level Software Systems Engineer (5000124)</option>
+              <option value="5000135">CETM Data Engineer (5000135)</option>
+              <option value="5000148">DevSecOps Engineer (5000148)</option>
+            </select>
+          </label>
+          <label class="input-group">
+            <span>Candidate</span>
+            <input id="candidateInput" type="text" value="Thomas Verdier" />
+          </label>
+          <label class="input-group">
+            <span>System Stage</span>
+            <select id="stageSelect">
+              <option value="Prototype">Prototype</option>
+              <option value="Pilot" selected>Pilot</option>
+              <option value="Production">Production</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="missionInput">Mission Objective</label>
+        <textarea id="missionInput">Deliver an AI-assisted operations workflow that triages requests, suggests actions, and provides auditable decision traces while keeping latency under 800ms and preserving privacy controls.</textarea>
+
+        <div class="btn-row">
+          <button id="loadSampleBtn" class="btn btn-outline">Load Strong Sample</button>
+          <button id="scoreBtn" class="btn">Run Readiness Analysis</button>
+          <button id="copyPackBtn" class="btn btn-outline">Copy Evidence Pack</button>
+          <button id="downloadPackBtn" class="btn btn-outline">Download Evidence Pack</button>
+          <button id="downloadJsonBtn" class="btn btn-outline">Download JSON</button>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Readiness Inputs (0-100)</h3>
+        <div class="score-grid" id="scoreGrid"></div>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Critical Delivery Controls</h3>
+        <div class="control-grid" id="controlsGrid"></div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Gate Decision</h4>
+          <div id="decisionOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>Blockers</h4>
+          <div id="blockerOutput" class="output"></div>
+        </article>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Two-Sprint Plan</h4>
+          <div id="planOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>Risk Register</h4>
+          <div id="riskOutput" class="output"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>
+        Practical interview artifact: readiness score, risk map, and sprint plan that can be reviewed in 5 minutes.
+      </p>
+    </footer>
+
+    <script src="./readiness-core.js"></script>
+    <script src="./aiml-cockpit.js"></script>
+  </body>
+</html>

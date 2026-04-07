@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Requirements Forge | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">AI Requirements Forge</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 1</p>
+          <h1>AI Requirements Forge</h1>
+          <p class="page-subtitle">
+            Convert mission objectives into categorized requirements, user stories, acceptance
+            criteria, and risk matrices. Export the output as markdown for tickets or review docs.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Primary Stakeholder</span>
+            <select id="personaSelect">
+              <option value="operations lead">Operations Lead</option>
+              <option value="program manager">Program Manager</option>
+              <option value="data analyst">Data Analyst</option>
+              <option value="security officer">Security Officer</option>
+            </select>
+          </label>
+          <label class="input-group">
+            <span>Mission Priority</span>
+            <select id="prioritySelect">
+              <option value="Mission Critical">Mission Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+            </select>
+          </label>
+          <label class="input-group">
+            <span>Time Horizon</span>
+            <select id="horizonSelect">
+              <option value="30 days">30 days</option>
+              <option value="60 days">60 days</option>
+              <option value="90 days">90 days</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="requirementsInput">Mission goal / requirement text</label>
+        <textarea id="requirementsInput">Modernize a legacy logistics workflow and reduce ticket resolution time by 30%. The solution must integrate with existing systems, protect sensitive data, and produce auditable decision trails. We also need dashboard visibility for unresolved requests and SLA risk.</textarea>
+
+        <div class="btn-row">
+          <button id="generateBtn" class="btn">Generate Analysis</button>
+          <button id="copyMarkdownBtn" class="btn btn-outline">Copy Markdown</button>
+          <button id="downloadMarkdownBtn" class="btn btn-outline">Download Markdown</button>
+        </div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Requirement Breakdown</h4>
+          <div id="breakdownOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>User Stories + Acceptance Criteria</h4>
+          <div id="storiesOutput" class="output"></div>
+        </article>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Risk Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk</th>
+                <th>Probability</th>
+                <th>Impact</th>
+                <th>Mitigation</th>
+              </tr>
+            </thead>
+            <tbody id="riskTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Use this output in role submissions for AI/ML Full Stack Engineer, Software Systems Engineer, and Test Lead tracks.</p>
+    </footer>
+
+    <script src="./ai-forge.js"></script>
+  </body>
+</html>

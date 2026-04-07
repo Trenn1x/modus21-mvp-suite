@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Reliability Console | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">Data Reliability Console</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 2</p>
+          <h1>Data Reliability Console</h1>
+          <p class="page-subtitle">
+            Upload or paste CSV data, run a data quality audit, and export cleaned records.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Upload CSV</span>
+            <input id="csvUpload" type="file" accept=".csv,text/csv" />
+          </label>
+          <label class="input-group">
+            <span>Key Column for Duplicates</span>
+            <select id="keyColumnSelect"></select>
+          </label>
+          <div class="btn-row">
+            <button id="loadSampleBtn" class="btn btn-outline">Load Sample</button>
+            <button id="runAuditBtn" class="btn">Run Audit</button>
+            <button id="exportCleanBtn" class="btn btn-outline">Export Cleaned CSV</button>
+          </div>
+        </div>
+
+        <label for="csvInput">CSV Input</label>
+        <textarea id="csvInput" spellcheck="false"></textarea>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Audit Summary</h3>
+        <div id="summaryMetrics" class="results-grid"></div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Column Profile</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Column</th>
+                  <th>Missing %</th>
+                  <th>Unique Count</th>
+                  <th>Numeric</th>
+                </tr>
+              </thead>
+              <tbody id="profileBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <h4>Detected Issues</h4>
+          <div id="issuesOutput" class="output"></div>
+        </article>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Flagged Rows</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="flaggedHeader"></tr>
+            </thead>
+            <tbody id="flaggedBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Designed for CETM Data Engineer and DACM-MIS data roles: profile, quality gates, and export-ready cleanup.</p>
+    </footer>
+
+    <script src="./data-console.js"></script>
+  </body>
+</html>

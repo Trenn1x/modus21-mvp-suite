@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Role Pitch Builder | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">Role Pitch Builder</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-devsecops-gate.html">DevSecOps Gate</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 4</p>
+          <h1>Role Pitch Builder</h1>
+          <p class="page-subtitle">
+            Build role-aware outreach with copy buttons and a prefilled mailto link.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Target Role</span>
+            <select id="roleSelect"></select>
+          </label>
+          <label class="input-group">
+            <span>Primary Strength</span>
+            <input id="strengthInput" type="text" value="shipping practical systems with strong quality controls" />
+          </label>
+          <label class="input-group">
+            <span>Local Context</span>
+            <input id="locationInput" type="text" value="Charleston, SC" />
+          </label>
+        </div>
+
+        <label>Include MVP links</label>
+        <div class="btn-row" id="appCheckboxes"></div>
+
+        <label for="portfolioInput">Portfolio or demo link (optional)</label>
+        <input id="portfolioInput" type="url" placeholder="https://example.com/portfolio" />
+
+        <div class="btn-row">
+          <button id="generatePitchBtn" class="btn">Generate Outreach</button>
+          <button id="copySubjectBtn" class="btn btn-outline">Copy Subject</button>
+          <button id="copyBodyBtn" class="btn btn-outline">Copy Body</button>
+          <a id="mailtoBtn" class="btn btn-outline" href="#">Open Mailto</a>
+        </div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Email Subject</h4>
+          <div id="subjectOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>ATS Note</h4>
+          <div id="atsOutput" class="output"></div>
+        </article>
+      </section>
+
+      <section class="workspace reveal">
+        <h3>Email Body</h3>
+        <div id="bodyOutput" class="output"></div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Use this builder to quickly tailor notes per role ID from the Modus21 careers listing.</p>
+    </footer>
+
+    <script src="./roles-data.js"></script>
+    <script src="./pitch-builder.js"></script>
+  </body>
+</html>

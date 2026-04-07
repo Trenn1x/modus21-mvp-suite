@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevSecOps Release Gate | Modus21 MVP Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-link" href="./index.html">
+          <img src="./assets/modus21-logo.png" alt="Modus21 logo" class="brand-logo" />
+          <span class="brand-sub">DevSecOps Release Gate</span>
+        </a>
+        <nav class="mini-nav" aria-label="MVP links">
+          <a href="./index.html">Hub</a>
+          <a href="./mvp-ai-forge.html">AI Forge</a>
+          <a href="./mvp-aiml-cockpit.html">AI/ML Cockpit</a>
+          <a href="./mvp-data-console.html">Data Console</a>
+          <a href="./mvp-pitch-builder.html">Pitch Builder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <section class="hero hero-compact reveal">
+        <div>
+          <p class="eyebrow">MVP 3</p>
+          <h1>DevSecOps Release Gate</h1>
+          <p class="page-subtitle">
+            Score release readiness with weighted controls, evidence links, and a clear go/no-go
+            decision artifact.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace reveal">
+        <div class="toolbar">
+          <label class="input-group">
+            <span>Environment</span>
+            <select id="environmentSelect">
+              <option value="Production">Production</option>
+              <option value="Staging">Staging</option>
+              <option value="Pre-Prod">Pre-Prod</option>
+            </select>
+          </label>
+          <label class="input-group">
+            <span>Release Candidate</span>
+            <input id="releaseCandidateInput" type="text" value="rc-2026.03.22" />
+          </label>
+          <label class="input-group">
+            <span>Target Deployment Date</span>
+            <input id="deployDateInput" type="date" />
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Category</th>
+                <th>Weight</th>
+                <th>Critical</th>
+                <th>Pass</th>
+                <th>Evidence Link / Note</th>
+              </tr>
+            </thead>
+            <tbody id="controlsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="margin-top:0.8rem;">
+          <button id="scoreBtn" class="btn">Score Gate</button>
+          <button id="copyDecisionBtn" class="btn btn-outline">Copy Decision Summary</button>
+          <button id="downloadDecisionBtn" class="btn btn-outline">Download Decision JSON</button>
+        </div>
+      </section>
+
+      <section class="split reveal">
+        <article class="panel">
+          <h4>Gate Status</h4>
+          <div id="gateStatusOutput" class="output"></div>
+        </article>
+        <article class="panel">
+          <h4>Action Items</h4>
+          <div id="actionItemsOutput" class="output"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Designed for DevSecOps Engineer, Automation & Integration Engineer, and Cloud Engineer role paths.</p>
+    </footer>
+
+    <script src="./devsecops-gate.js"></script>
+  </body>
+</html>
